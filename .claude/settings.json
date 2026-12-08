@@ -22,5 +22,21 @@
       "Bash(move *)",
       "Bash(mv *)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/scripts/tu_dong.py\"", "timeout": 60 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/scripts/tu_dong.py\"", "timeout": 60 }
+        ]
+      }
+    ]
   }
 }

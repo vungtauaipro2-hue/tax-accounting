@@ -5,7 +5,8 @@ Trả lời **tiếng Việt, ngắn gọn**: kết luận + số liệu chính 
 ## Cấu trúc
 - `config/cai-dat.yaml` — **file người dùng sửa**: MST, ngưỡng, TK, số nhập tay tờ khai, quy tắc loại trừ chi phí, tên cột riêng. Người dùng nhờ sửa cấu hình → sửa file này.
 - `config/nang-cao/` — kỹ thuật: `workflow.yaml` (các bước, bật/tắt), `chi-tieu-to-khai.yaml`, `cot-du-lieu.yaml`, `danh-muc-ho-so.yaml`, `mau-import.yaml`.
-- `thong-tin/` — người dùng chép file thông tin công ty (tờ khai XML kỳ trước, ĐKDN, Excel…). Người dùng nói "đọc thông tin"/đưa file → chạy `python scripts/doc_thong_tin.py`, báo `da_dien`/`xung_dot`/`con_trong`. File trong `khong_doc_duoc` (ảnh scan) → đọc trực tiếp file đó (≤3 trang) rồi điền `cai-dat.yaml` mục 1. Sau đó mọi bước chỉ đọc `cai-dat.yaml`.
+- `thong-tin/` — người dùng chép file thông tin công ty (tờ khai XML kỳ trước, ĐKDN, Excel…). **Tự động:** hook (`.claude/settings.json`) chạy `scripts/tu_dong.py` mỗi lần người dùng nhắn: file mới → `doc_thong_tin.py`; `thong-tin/CAI-DAT.xlsx` sửa → ghi sang `cai-dat.yaml`; YAML lỗi → báo. Có thay đổi thì xuất hiện dòng `[Cài đặt tự động] …` trong ngữ cảnh → báo ngắn cho người dùng (đã điền gì, xung đột, ô Excel sai). Mục KHÔNG ĐỌC ĐƯỢC (ảnh scan) → đọc trực tiếp file đó (≤3 trang) rồi điền `cai-dat.yaml` mục 1. Chạy tay: `python scripts/tu_dong.py --bao-cao`. Sau đó mọi bước chỉ đọc `cai-dat.yaml`.
+- Người dùng không biết code → hướng dẫn sửa cài đặt trong `thong-tin/CAI-DAT.xlsx` (ô vàng), không bảo họ sửa YAML.
 - `ho-so/<ky>/` — chứng từ gốc (CHỈ ĐỌC). Tạo khung: `python scripts/init_ky.py <ky>`.
 - `ket-qua/<ky>/<buoc>/` — kết quả từng bước + `_summary.json`.
 - `luu-tru/<ky>/` — chứng từ đã đặt tên chuẩn (bước 6).

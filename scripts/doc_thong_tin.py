@@ -107,7 +107,7 @@ def doc_van_ban(p):
 
 
 for p in sorted(files(TT), key=lambda x: x.suffix.lower() != ".xml"):  # tờ khai XML ưu tiên trước
-    if p.name.startswith("_") or p.name.lower() == "doc-toi.txt":
+    if p.name.startswith(("_", "~$")) or p.name.lower() in ("doc-toi.txt", "cai-dat.xlsx"):
         continue
     try:
         ok = doc_to_khai(p) if p.suffix.lower() == ".xml" else doc_van_ban(p)
@@ -157,7 +157,7 @@ for k, ds in tim.items():
     val = v if k == "ke_khai_theo" else f'"{v}"'
     txt = re.sub(rf"^{k}:[ \t]*(\"[^\"]*\"|[^\s#]*)", lambda _m: f"{k}: {val}", txt, count=1, flags=re.M)
     ket_qua[k] = f"{v}  ← {nguon}"
-CAI_DAT.write_text(txt, encoding="utf-8")
+CAI_DAT.write_text(txt, encoding="utf-8", newline="\n")
 
 kq = {"da_dien": ket_qua, "xung_dot": xung_dot, "thong_tin_khac": khac, "khong_doc_duoc": khong_doc,
       "con_trong": [k for k in tim if k not in ket_qua]}

@@ -1,6 +1,7 @@
 # ╔══════════════════════════════════════════════════════════════╗
 # ║  CÀI ĐẶT – THÔNG THƯỜNG CHỈ CẦN SỬA FILE NÀY                  ║
 # ╚══════════════════════════════════════════════════════════════╝
+# 👉 DỄ NHẤT: sửa trong file Excel thong-tin/CAI-DAT.xlsx (ô màu vàng) – công cụ tự ghi sang file này.
 # Cách sửa: chỉ thay phần sau dấu ":"  ·  giữ nguyên dấu ngoặc kép "..."
 # Dòng bắt đầu bằng # là ghi chú, không ảnh hưởng gì.
 # Sửa xong lưu file (Ctrl+S) rồi chạy lại bước liên quan.
