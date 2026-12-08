@@ -1,0 +1,40 @@
+# Ánh xạ tên cột file đầu vào → tên chuẩn. Mỗi tên chuẩn có danh sách tên cột có thể gặp (không phân biệt hoa thường).
+sao_ke:
+  dong_tieu_de: auto          # auto = tự dò dòng tiêu đề; hoặc số dòng (0-based)
+  ngay: [ngay, "ngày giao dịch", "ngay gd", "transaction date", "ngày"]
+  ghi_no: ["ghi nợ", "ghi no", debit, "số tiền ghi nợ", "rút"]
+  ghi_co: ["ghi có", "ghi co", credit, "số tiền ghi có", "gửi"]
+  noi_dung: ["nội dung", "noi dung", "diễn giải", description, "mô tả"]
+  so_tham_chieu: ["số tham chiếu", "so ct", reference, "mã gd"]
+
+so_sach:                      # Sổ nhật ký chung xuất từ phần mềm kế toán
+  dong_tieu_de: auto
+  ngay: ["ngày hạch toán", "ngay", "ngày ct", "ngày"]
+  so_ct: ["số chứng từ", "so ct", "số ct"]
+  dien_giai: ["diễn giải", "dien giai"]
+  tk_no: ["tk nợ", "tk no", "tài khoản nợ"]
+  tk_co: ["tk có", "tk co", "tài khoản có"]
+  so_tien: ["số tiền", "so tien", "phát sinh"]
+  so_hd: ["số hoá đơn", "số hóa đơn", "so hd", "số hđ"]
+  mst: ["mã số thuế", "mst"]
+
+hop_dong:
+  dong_tieu_de: auto
+  so_hop_dong: ["số hợp đồng", "so hd", "số hđ"]
+  mst: ["mst", "mã số thuế", "mst đối tác"]
+  doi_tac: ["đối tác", "tên đối tác", "khách hàng/ncc"]
+  gia_tri: ["giá trị", "gia tri"]
+  ngay_ky: ["ngày ký", "ngay ky"]
+  ngay_het_han: ["ngày hết hạn", "het han"]
+
+bang_luong:                   # dùng ở bước 3: tổng lương vs PS Có 334, TNCN vs PS Có 3335
+  dong_tieu_de: auto
+  ho_ten: ["họ và tên", "họ tên", "ho ten"]
+  tong_luong: ["tổng thu nhập", "tổng lương", "tong luong", "tổng cộng"]
+  thue_tncn: ["thuế tncn", "thue tncn", "thuế tncn khấu trừ"]
+
+so_quy:                     # Sổ quỹ tiền mặt (tuỳ chọn, đặt trong so-sach/so-quy.*)
+  ngay: ["ngày", "ngay"]
+  chi: ["chi", "số tiền chi"]
+  thu: ["thu", "số tiền thu"]
+  dien_giai: ["diễn giải", "nội dung"]

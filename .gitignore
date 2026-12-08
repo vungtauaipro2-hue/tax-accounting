@@ -1,0 +1,23 @@
+# Dữ liệu chứng từ / thông tin công ty — không đưa lên Git
+ho-so/*
+!ho-so/.gitkeep
+thong-tin/*
+!thong-tin/.gitkeep
+ket-qua/*
+!ket-qua/.gitkeep
+luu-tru/*
+!luu-tru/.gitkeep
+
+# Cài đặt máy cá nhân
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Office / hệ thống
+~$*
+Thumbs.db
+desktop.ini

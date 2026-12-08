@@ -1,0 +1,16 @@
+# Mẫu file Excel bút toán để nhập phần mềm kế toán. Đổi tên cột/thứ tự cho khớp mẫu import của phần mềm (MISA, FAST...).
+# Bên trái: tên cột trong file xuất; bên phải: trường nội bộ.
+ten_sheet: ButToan
+cot:
+  "Ngày hạch toán": ngay
+  "Ngày chứng từ": ngay
+  "Số chứng từ": so_ct
+  "Diễn giải": dien_giai
+  "TK Nợ": tk_no
+  "TK Có": tk_co
+  "Số tiền": so_tien
+  "Mã số thuế": mst
+  "Số hoá đơn": so_hd
+  "Ký hiệu HĐ": khhd
+  "Ngày hoá đơn": ngay_hd
+tien_to_so_ct: "DX"          # số chứng từ đề xuất: DX<ky>-0001

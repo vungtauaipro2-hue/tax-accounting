@@ -1,0 +1,41 @@
+# Danh mục hồ sơ cần có mỗi kỳ. mau: glob tương đối trong ho-so/<ky>/. toi_thieu: số file tối thiểu.
+# ap_dung: moi_ky | nam (chỉ khi kỳ là năm)
+ho_so:
+  - ma: HD-VAO
+    ten: Hoá đơn điện tử mua vào (XML)
+    mau: "hoa-don-vao/**/*.xml"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: HD-RA
+    ten: Hoá đơn điện tử bán ra (XML)
+    mau: "hoa-don-ra/**/*.xml"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: SAO-KE
+    ten: Sao kê tài khoản ngân hàng (xlsx/csv)
+    mau: "sao-ke/**/*.*"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: LUONG
+    ten: Bảng lương
+    mau: "bang-luong/**/*.*"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: SO-NKC
+    ten: Sổ nhật ký chung / sổ cái xuất từ phần mềm
+    mau: "so-sach/**/*.*"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: HOP-DONG
+    ten: Sổ theo dõi hợp đồng (so-hop-dong.xlsx/csv)
+    mau: "hop-dong/so-hop-dong.*"
+    toi_thieu: 1
+    ap_dung: moi_ky
+  - ma: BCTC
+    ten: Báo cáo tài chính năm
+    mau: "bao-cao/**/*.*"
+    toi_thieu: 1
+    ap_dung: nam
+
+# Kiểm tra theo từng hoá đơn: mỗi XML cần có PDF cùng tên (true/false)
+can_pdf_kem_xml: false

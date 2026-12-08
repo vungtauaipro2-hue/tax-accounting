@@ -1,0 +1,34 @@
+# Tờ khai 01/GTGT – định nghĩa chỉ tiêu (chỉnh sửa được).
+# Loại 1 – tổng hợp từ bảng: bang (vao_ts | ra_ts), cot (thtien | tthue), loc (biểu thức pandas query).
+#   Cột có sẵn: tsuat ('0%','5%','8%','10%','KCT','KKKNT','KHAC'), khau_tru (bool), hop_le (bool)
+# Loại 2 – công thức: cong_thuc dùng [mã] và hàm max(), min().
+# ⚠ Cách kê khai HHDV giảm thuế 8% (phụ lục giảm thuế) – xác nhận theo hướng dẫn hiện hành.
+to_khai: 01/GTGT
+chi_tieu:
+  - {ma: "22", ten: "Thuế GTGT còn được khấu trừ kỳ trước chuyển sang", nhap_tay: true}
+  - {ma: "23", ten: "Giá trị HHDV mua vào", bang: vao_ts, cot: thtien, loc: "hop_le and khau_tru"}
+  - {ma: "24", ten: "Thuế GTGT của HHDV mua vào", bang: vao_ts, cot: tthue, loc: "hop_le and khau_tru"}
+  - {ma: "25", ten: "Tổng số thuế GTGT được khấu trừ kỳ này", cong_thuc: "[24]"}
+  - {ma: "26", ten: "HHDV bán ra không chịu thuế", bang: ra_ts, cot: thtien, loc: "hop_le and tsuat in ['KCT']"}
+  - {ma: "29", ten: "HHDV bán ra chịu thuế suất 0%", bang: ra_ts, cot: thtien, loc: "hop_le and tsuat == '0%'"}
+  - {ma: "30", ten: "Doanh thu thuế suất 5%", bang: ra_ts, cot: thtien, loc: "hop_le and tsuat == '5%'"}
+  - {ma: "31", ten: "Thuế GTGT thuế suất 5%", bang: ra_ts, cot: tthue, loc: "hop_le and tsuat == '5%'"}
+  - {ma: "32", ten: "Doanh thu thuế suất 10% (gồm 8% được giảm)", bang: ra_ts, cot: thtien, loc: "hop_le and tsuat in ['10%','8%']"}
+  - {ma: "33", ten: "Thuế GTGT thuế suất 10% (gồm 8% được giảm)", bang: ra_ts, cot: tthue, loc: "hop_le and tsuat in ['10%','8%']"}
+  - {ma: "32a", ten: "HHDV bán ra không phải kê khai, tính nộp thuế", bang: ra_ts, cot: thtien, loc: "hop_le and tsuat == 'KKKNT'"}
+  - {ma: "34", ten: "Tổng doanh thu HHDV bán ra", cong_thuc: "[26]+[29]+[30]+[32]+[32a]"}
+  - {ma: "35", ten: "Tổng thuế GTGT của HHDV bán ra", cong_thuc: "[31]+[33]"}
+  - {ma: "36", ten: "Thuế GTGT phát sinh trong kỳ", cong_thuc: "[35]-[25]"}
+  - {ma: "37", ten: "Điều chỉnh giảm", nhap_tay: true}
+  - {ma: "38", ten: "Điều chỉnh tăng", nhap_tay: true}
+  - {ma: "39a", ten: "Thuế GTGT nhận bàn giao được khấu trừ", nhap_tay: true}
+  - {ma: "40a", ten: "Thuế GTGT phải nộp", cong_thuc: "max([36]-[22]+[37]-[38]-[39a], 0)"}
+  - {ma: "41", ten: "Thuế GTGT chưa khấu trừ hết kỳ này", cong_thuc: "max(-([36]-[22]+[37]-[38]-[39a]), 0)"}
+  - {ma: "42", ten: "Thuế GTGT đề nghị hoàn", nhap_tay: true}
+  - {ma: "43", ten: "Thuế GTGT còn được khấu trừ chuyển kỳ sau", cong_thuc: "[41]-[42]"}
+
+# Kiểm tra chéo: chỉ tiêu ↔ sổ sách (tài khoản, phía phát sinh)
+kiem_tra_cheo:
+  - {chi_tieu: "24", tai_khoan: "1331", phia: "no", ten: "Thuế đầu vào vs PS Nợ 1331"}
+  - {chi_tieu: "35", tai_khoan: "33311", phia: "co",ten: "Thuế đầu ra vs PS Có 33311"}
+  - {chi_tieu: "34", tai_khoan: "511",  phia: "co", ten: "Doanh thu vs PS Có 511"}

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/*)",
+      "PowerShell(python scripts/*)",
+      "Bash(python -m pip install -r requirements.txt)",
+      "Read(./config/**)",
+      "Read(./ket-qua/**)",
+      "Read(./.claude/**)",
+      "Edit(./config/**)",
+      "Edit(./ket-qua/**/but_toan_de_xuat.csv)",
+      "Write(./ket-qua/**/giai-trinh-nhap.md)"
+    ],
+    "deny": [
+      "Edit(./ho-so/**)",
+      "Write(./ho-so/**)",
+      "Edit(./luu-tru/**)",
+      "Write(./luu-tru/**)",
+      "Bash(rm *)",
+      "Bash(del *)",
+      "Bash(Remove-Item *)",
+      "Bash(move *)",
+      "Bash(mv *)"
+    ]
+  }
+}

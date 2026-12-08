@@ -1,0 +1,51 @@
+# Quy trình – chỉnh sửa tự do: đổi thứ tự, bật/tắt (bat: false), đổi agent, thêm bước.
+# Skill /quy-trinh-thue đọc file này và gọi agent tương ứng theo thứ tự.
+# script: lệnh chạy ({ky} được thay bằng kỳ). dung_khi_loi: dừng quy trình nếu bước có lỗi nghiêm trọng.
+buoc:
+  - id: 1
+    ten: Thu thập chứng từ
+    agent: thu-thap-chung-tu
+    script: python scripts/b1_thu_thap.py {ky}
+    dau_ra: ket-qua/{ky}/01-thu-thap
+    bat: true
+    dung_khi_loi: false      # thiếu hồ sơ vẫn chạy tiếp, chỉ cảnh báo
+
+  - id: 2
+    ten: Kiểm tra chứng từ
+    agent: kiem-tra-chung-tu
+    script: python scripts/b2_kiem_tra.py {ky}
+    dau_ra: ket-qua/{ky}/02-kiem-tra
+    bat: true
+    dung_khi_loi: false
+
+  - id: 3
+    ten: Hạch toán và đối chiếu sổ
+    agent: hach-toan-doi-chieu
+    script: python scripts/b3_doi_chieu_so.py {ky}
+    dau_ra: ket-qua/{ky}/03-doi-chieu
+    bat: true
+    dung_khi_loi: false
+
+  - id: 4
+    ten: Lập tờ khai
+    agent: lap-to-khai
+    script: python scripts/b4_to_khai.py {ky}
+    dau_ra: ket-qua/{ky}/04-to-khai
+    bat: true
+    dung_khi_loi: true       # lệch kiểm tra chéo → dừng, không sang bước 6
+
+  - id: 5
+    ten: Quyết toán năm
+    agent: quyet-toan-nam
+    script: python scripts/b5_quyet_toan.py {ky}
+    dau_ra: ket-qua/{ky}/05-quyet-toan
+    bat: true
+    chi_khi: ky_nam          # chỉ chạy khi <ky> là năm (vd 2026)
+
+  - id: 6
+    ten: Lưu hồ sơ và giải trình
+    agent: luu-ho-so-giai-trinh
+    script: python scripts/b6_luu_ho_so.py {ky}
+    dau_ra: ket-qua/{ky}/06-luu-tru
+    bat: true
+    dung_khi_loi: false

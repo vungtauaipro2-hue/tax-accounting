@@ -1,0 +1,102 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║  CÀI ĐẶT – THÔNG THƯỜNG CHỈ CẦN SỬA FILE NÀY                  ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Cách sửa: chỉ thay phần sau dấu ":"  ·  giữ nguyên dấu ngoặc kép "..."
+# Dòng bắt đầu bằng # là ghi chú, không ảnh hưởng gì.
+# Sửa xong lưu file (Ctrl+S) rồi chạy lại bước liên quan.
+
+
+# ── 1. CÔNG TY ────────────────────────────────────────────────────
+ma_so_thue: ""                 # VD: "0312345678"  (BẮT BUỘC)
+ten_cong_ty: ""                # VD: "CÔNG TY TNHH ABC"
+ke_khai_theo: thang            # thang  hoặc  quy
+
+
+# ── 2. NGƯỠNG KIỂM TRA (đơn vị: đồng) ────────────────────────────
+# ⚠ Tự kiểm tra lại theo quy định hiện hành
+tien_mat_toi_da: 5000000          # HĐ từ mức này mà trả tiền mặt → không được khấu trừ GTGT, không được trừ chi phí
+hoa_don_can_hop_dong: 20000000    # HĐ từ mức này phải có hợp đồng
+sai_so_lam_tron: 10               # chênh lệch nhỏ hơn mức này coi như khớp
+so_ngay_ghep_thanh_toan: 90       # tìm giao dịch ngân hàng trong ± bao nhiêu ngày quanh ngày HĐ
+
+
+# ── 3. TÀI KHOẢN DÙNG KHI ĐỀ XUẤT BÚT TOÁN ───────────────────────
+tk_mua_vao: "642"              # TK ghi Nợ khi mua vào (642 / 156 / 152 / 211...)
+tk_thue_dau_vao: "1331"
+tk_phai_tra: "331"
+tk_phai_thu: "131"
+tk_doanh_thu: "5111"
+tk_thue_dau_ra: "33311"
+tk_ngan_hang: "1121"
+tk_tien_mat: "1111"
+tk_cho_xu_ly: "3388"           # giao dịch chưa rõ → ghi tạm TK này để bạn tự chọn lại
+
+# Nhà cung cấp hạch toán vào TK riêng (MST: TK). Bỏ dấu # ở đầu dòng để dùng.
+tk_theo_nha_cung_cap:
+  # "0101234567": "156"
+  # "0309876543": "6422"
+
+
+# ── 4. SỐ NHẬP TAY TRÊN TỜ KHAI GTGT ─────────────────────────────
+# Để trống [22] → tự lấy chỉ tiêu [43] của kỳ trước. Kỳ đầu dùng công cụ thì điền số thật.
+chi_tieu_22_khau_tru_ky_truoc:
+chi_tieu_37_dieu_chinh_giam: 0
+chi_tieu_38_dieu_chinh_tang: 0
+chi_tieu_42_de_nghi_hoan: 0
+
+
+# ── 5. QUY TẮC LOẠI TRỪ CHI PHÍ (dùng khi quyết toán năm) ────────
+# Mỗi quy tắc bắt đầu bằng "- ten:". Khoản chi khớp TẤT CẢ điều kiện ghi trong quy tắc sẽ bị liệt kê.
+# Các điều kiện có thể dùng (không cần ghi đủ):
+#   tu_khoa:          chữ có trong diễn giải, nhiều chữ cách nhau bằng |      VD: "phạt|chậm nộp"
+#   tai_khoan:        TK Nợ bắt đầu bằng, nhiều TK cách nhau bằng |          VD: "811" hoặc "6421|6427"
+#   tu_so_tien:       số tiền từ bao nhiêu trở lên                         VD: 20000000
+#   khong_co_hoa_don: true   → không có hoá đơn (tự bỏ qua lương, khấu hao, phân bổ)
+#   hoa_don_loi:      true   → hoá đơn trùng / sai MST / lệch tiền
+#   tra_tien_mat:     true   → trả tiền mặt từ "tien_mat_toi_da" ở mục 2
+#   ket_luan:         loai_tru (chắc chắn không được trừ)  |  xem_xet (cần bạn duyệt)
+#   can_cu:           ghi chú căn cứ pháp lý (tuỳ chọn)
+quy_tac_loai_tru:
+  - ten: Chi phí không có hoá đơn
+    khong_co_hoa_don: true
+    tu_so_tien: 200000
+    ket_luan: xem_xet
+
+  - ten: Hoá đơn không hợp lệ
+    hoa_don_loi: true
+    ket_luan: loai_tru
+
+  - ten: Trả tiền mặt vượt ngưỡng
+    tra_tien_mat: true
+    ket_luan: loai_tru
+
+  - ten: Tiền phạt, chậm nộp
+    tu_khoa: "phạt|vi phạm|chậm nộp|truy thu"
+    ket_luan: loai_tru
+
+  - ten: Tài trợ, ủng hộ, từ thiện
+    tu_khoa: "ủng hộ|từ thiện|tài trợ"
+    ket_luan: xem_xet
+
+  - ten: Thuế TNDN, thuế nộp thay
+    tai_khoan: "821"
+    ket_luan: loai_tru
+
+  - ten: Chi phí cá nhân
+    tu_khoa: "cá nhân|gia đình"
+    ket_luan: xem_xet
+
+# Chỉ xét các khoản ghi Nợ những TK này là "chi phí"
+tk_chi_phi: "152|153|156|211|242|6|8"
+
+
+# ── 6. TÊN CỘT RIÊNG TRONG FILE CỦA BẠN ──────────────────────────
+# Chỉ điền khi công cụ báo "không tìm thấy cột". Ghi đúng tên cột như trong file Excel.
+# Bỏ dấu # ở đầu dòng để dùng. Các nhóm: sao_ke, so_sach, hop_dong, bang_luong, so_quy
+ten_cot_them:
+  # sao_ke:
+  #   ghi_no: "PS Nợ"
+  #   ghi_co: "PS Có"
+  #   noi_dung: "Chi tiết giao dịch"
+  # so_sach:
+  #   so_hd: "Số HĐ GTGT"
