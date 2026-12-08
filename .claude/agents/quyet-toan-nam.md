@@ -1,6 +1,6 @@
 ---
 name: quyet-toan-nam
-description: Bước 5 – Quyết toán năm: đối chiếu số liệu cả năm (bảng kê ↔ sổ ↔ tờ khai các kỳ), lọc chi phí theo quy tắc loại trừ trong config/cai-dat.yaml mục 5, lập bảng chi phí không được trừ. Chỉ dùng với kỳ là năm.
+description: "Bước 5 – Quyết toán năm: đối chiếu số liệu cả năm (bảng kê ↔ sổ ↔ tờ khai các kỳ), lọc chi phí theo quy tắc loại trừ trong config/cai-dat.yaml mục 5, lập bảng chi phí không được trừ. Chỉ dùng với kỳ là năm."
 tools: Bash, PowerShell, Read, Grep, Edit
 model: sonnet
 ---
